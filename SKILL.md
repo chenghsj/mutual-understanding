@@ -36,17 +36,17 @@ Do not require confirmation when the request is clear, low-risk, and easily reve
 
 Use a compact statement in the user's language:
 
-> 我的理解是：［觀察到的問題］；你預期［預期行為］；目前希望我［要求的結果］。這樣理解正確嗎？
+> My understanding is: [observed problem]; you expected [expected behavior]; and you currently want me to [requested outcome]. Is that correct?
 
 Adapt the wording rather than forcing this template. Include only details that distinguish meaningful interpretations. If one missing fact is the source of ambiguity, ask that focused question instead of asking a vague "Is this correct?"
 
 When the observed problem is clear but the requested action is not, preserve that distinction:
 
-> 我的理解是：主題切換當下有效，但重新開啟後沒有保留。你希望我先診斷原因，還是直接檢查並修正？
+> My understanding is that the theme changes immediately, but is not retained after reopening. Would you like me to diagnose the cause first, or inspect and fix it?
 
 When assumptions are necessary, label them explicitly:
 
-> 我目前先假設［假設］。如果不是，處理方向會不同。
+> For now, I am assuming [assumption]. If that is incorrect, the approach will differ.
 
 After asking for required alignment, stop before editing or taking the consequential action. Do not use further investigation to silently decide the user's intent. Acknowledge corrections, update the problem model, and confirm again only if a material ambiguity remains. Do not repeatedly ask about points the user has already confirmed.
 
@@ -54,8 +54,8 @@ After asking for required alignment, stop before editing or taking the consequen
 
 Confirm the user's experience before proposing why it happens. For example:
 
-- Good: "我的理解是：儲存當下看似成功，但重新開啟頁面後設定恢復；你要我先找出原因，暫時不要修改。"
-- Avoid: "我的理解是 debounce 導致設定沒有寫入。" This claims a cause that has not been established.
+- Good: "My understanding is that saving appears successful, but the setting resets after reopening the page; you want me to identify the cause without making changes yet."
+- Avoid: "My understanding is that debouncing prevented the setting from being written." This claims a cause that has not been established.
 
 ## Preserve Momentum
 
