@@ -70,7 +70,7 @@ Both skills also allow implicit invocation when the user's request matches their
 Clone the repository once, then link both skills into your Codex skills directory:
 
 ```bash
-git clone https://github.com/chenghsj/you-know-what-i-mean.git \
+git clone https://github.com/chenghsj/mutual-understanding.git \
   ~/mutual-understanding
 
 mkdir -p ~/.codex/skills
