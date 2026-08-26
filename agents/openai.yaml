@@ -1,4 +1,0 @@
-interface:
-  display_name: "You Know What I Mean?"
-  short_description: "Align problem understanding before consequential work"
-  default_prompt: "Use $you-know-what-i-mean to restate my problem and verify that your understanding matches mine."

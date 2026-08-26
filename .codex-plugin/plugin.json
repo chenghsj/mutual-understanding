@@ -1,0 +1,29 @@
+{
+  "name": "mutual-understanding",
+  "version": "0.1.0",
+  "description": "Two-way clarity between users and agents before and after responses.",
+  "author": {
+    "name": "chenghsj",
+    "url": "https://github.com/chenghsj"
+  },
+  "repository": "https://github.com/chenghsj/you-know-what-i-mean",
+  "keywords": [
+    "communication",
+    "clarity",
+    "alignment",
+    "explanation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mutual Understanding",
+    "shortDescription": "Help users and agents understand each other.",
+    "longDescription": "Two focused skills align the agent with the user's intent before consequential action and explain agent responses in plain language with concrete examples.",
+    "developerName": "chenghsj",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use $mutual-understanding:understand-me to restate my request before acting.",
+      "Use $mutual-understanding:help-me-understand to explain the previous reply with a concrete example."
+    ]
+  }
+}

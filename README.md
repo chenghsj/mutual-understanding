@@ -1,59 +1,87 @@
-# You Know What I Mean?
+# Mutual Understanding
 
-A Codex skill for aligning on what a user means before taking consequential action.
+A skills-only plugin for two-way understanding between users and agents.
 
-It helps the agent separate the reported problem from assumptions, identify the requested outcome, and ask for confirmation only when different interpretations would materially change the work. Clear, low-risk requests continue without unnecessary back-and-forth.
+It keeps two distinct communication problems separate:
 
-## What it does
+- **Understand Me** helps an agent align with the user's problem, scope, and requested outcome before consequential action.
+- **Help Me Understand** helps a user understand an agent's previous response through plain language and concrete examples.
 
-- Restates the observed and expected behavior in the user's language.
-- Distinguishes facts from assumptions and symptoms from possible causes.
-- Clarifies whether the user wants an explanation, diagnosis, review, or implementation.
-- Uses safe, read-only checks to resolve discoverable context before asking questions.
-- Pauses for confirmation when ambiguity affects scope, authority, cost, risk, or acceptance criteria.
-- Keeps alignment prompts short and avoids turning every request into an interview.
+Each skill stays focused and can activate independently. The plugin packages them together for installation, maintenance, and distribution.
 
-## Example
+## Included skills
 
-User:
+### Understand Me
 
-> The theme changes correctly, but after I reopen the page it resets. Take a look.
+Use `$mutual-understanding:understand-me` when the agent should restate the user's problem and confirm material ambiguity before acting.
 
-With this skill, Codex preserves the unresolved intent instead of silently assuming permission to edit:
+It distinguishes facts from assumptions, uses safe read-only checks before asking questions, and pauses only when unresolved ambiguity would change intent, scope, acceptance criteria, authority, cost, or risk.
+
+Example:
 
 > My understanding is that the theme changes successfully, but the selection is not retained after reopening the page. Would you like me to diagnose the cause only, or inspect and fix it?
 
-## Installation
+### Help Me Understand
 
-Clone this repository into your Codex skills directory:
+Use `$mutual-understanding:help-me-understand` when an agent response is unclear, too abstract, or needs a concrete example.
 
-```bash
-git clone https://github.com/chenghsj/you-know-what-i-mean.git \
-  ~/.codex/skills/you-know-what-i-mean
-```
+It explains what the response claims without silently changing or verifying it, preserves qualifications and uncertainty, and avoids adding unrequested recommendations.
 
-Restart Codex after installation so the skill is discovered.
+Example:
 
-## Usage
+> Plain language: The system may reuse an older saved result.
+>
+> Example: A product price changes from $100 to $120, but the page still shows $100 until the cache expires. The old $100 result is the stale data.
 
-Invoke the skill explicitly when you want Codex to confirm its understanding:
-
-```text
-Use $you-know-what-i-mean to restate my problem and verify that your understanding matches mine.
-```
-
-Codex may also use it automatically when a request is materially ambiguous and cannot be resolved through safe, in-scope inspection.
-
-## Repository structure
+## Plugin structure
 
 ```text
 .
-├── README.md          # Overview, installation, and usage
-├── SKILL.md           # Skill behavior and decision rules
-└── agents/
-    └── openai.yaml    # Display metadata and default prompt
+├── .codex-plugin/
+│   └── plugin.json
+├── skills/
+│   ├── understand-me/
+│   │   ├── SKILL.md
+│   │   └── agents/
+│   │       └── openai.yaml
+│   └── help-me-understand/
+│       ├── SKILL.md
+│       └── agents/
+│           └── openai.yaml
+└── README.md
 ```
+
+## Usage
+
+Invoke either skill explicitly:
+
+```text
+Use $mutual-understanding:understand-me to restate my problem and verify that your understanding matches mine.
+```
+
+```text
+Use $mutual-understanding:help-me-understand to explain the previous agent response in plain language with a concrete example.
+```
+
+Both skills also allow implicit invocation when the user's request matches their individual descriptions.
+
+## Local installation
+
+Clone the repository once, then link both skills into your Codex skills directory:
+
+```bash
+git clone https://github.com/chenghsj/you-know-what-i-mean.git \
+  ~/mutual-understanding
+
+mkdir -p ~/.codex/skills
+ln -s ~/mutual-understanding/skills/understand-me \
+  ~/.codex/skills/understand-me
+ln -s ~/mutual-understanding/skills/help-me-understand \
+  ~/.codex/skills/help-me-understand
+```
+
+Start a new Codex task after installation so both skills are discovered. For plugin distribution, add this repository to a Codex marketplace; the repository intentionally contains the plugin package but not a marketplace catalog.
 
 ## Design principle
 
-Confirm only when confirmation is useful. The goal is a shared problem statement with the least possible interruption—not confirmation for its own sake.
+Create shared understanding with the least possible interruption. Align before consequential action; explain after a response causes confusion.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Understand Me"
+  short_description: "Align problem understanding before consequential work"
+  default_prompt: "Use $mutual-understanding:understand-me to restate my problem and verify that your understanding matches mine."

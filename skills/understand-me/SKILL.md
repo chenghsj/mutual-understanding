@@ -1,9 +1,9 @@
 ---
-name: you-know-what-i-mean
+name: understand-me
 description: Restate and align the agent's understanding of a user's reported problem, expected behavior, scope, and requested outcome before consequential action. Use when a user asks the agent to confirm its understanding, corrects a prior interpretation, or when ambiguity cannot be resolved through safe in-scope read-only checks and different plausible interpretations would materially change the problem, requested outcome, target, acceptance criteria, authority, cost, or risk.
 ---
 
-# You Know What I Mean?
+# Understand Me
 
 Build a shared problem statement before committing to a direction. Confirm only when confirmation is useful; do not turn clear requests into an interview.
 
