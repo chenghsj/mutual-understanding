@@ -1,19 +1,19 @@
 # Mutual Understanding
 
-A skills-only plugin for two-way understanding between users and agents.
+A cross-platform Agent Skills package for two-way understanding between users and agents, with native plugin manifests for Codex and Claude Code.
 
-It keeps two distinct communication problems separate:
+It keeps two communication problems separate:
 
-- **Understand Me** helps an agent align with the user's problem, scope, and requested outcome before consequential action.
-- **Help Me Understand** helps a user understand an agent's previous response through plain language and concrete examples.
+- **Understand Me** aligns the agent with the user's problem, scope, and requested outcome before consequential action.
+- **Help Me Understand** explains an unclear agent response through plain language and concrete examples.
 
-Each skill stays focused and can activate independently. The plugin packages them together for installation, maintenance, and distribution.
+Both skills share one source of truth under `skills/` and can activate independently.
 
 ## Included skills
 
 ### Understand Me
 
-Use `$mutual-understanding:understand-me` when the agent should restate the user's problem and confirm material ambiguity before acting.
+Use `understand-me` when the agent should restate the user's problem and confirm material ambiguity before acting.
 
 It distinguishes facts from assumptions, uses safe read-only checks before asking questions, and pauses only when unresolved ambiguity would change intent, scope, acceptance criteria, authority, cost, or risk.
 
@@ -23,7 +23,7 @@ Example:
 
 ### Help Me Understand
 
-Use `$mutual-understanding:help-me-understand` when an agent response is unclear, too abstract, or needs a concrete example.
+Use `help-me-understand` when an agent response is unclear, too abstract, or needs a concrete example.
 
 It explains what the response claims without silently changing or verifying it, preserves qualifications and uncertainty, and avoids adding unrequested recommendations.
 
@@ -33,10 +33,54 @@ Example:
 >
 > Example: A product price changes from $100 to $120, but the page still shows $100 until the cache expires. The old $100 result is the stale data.
 
+## Installation
+
+Choose one installation route for each agent. Installing the Claude Code plugin and also targeting Claude Code with the universal installer will load both skills twice.
+
+### Community universal installer
+
+Use the Agent Skills installer for Codex, Antigravity, Claude Code, and other compatible agents:
+
+```bash
+npx skills@latest add chenghsj/mutual-understanding
+```
+
+Select `understand-me`, `help-me-understand`, and the agents where they should be installed. These are editable standalone skills that can be updated later with `npx skills@latest update`.
+
+This repository also includes a native Codex plugin manifest for future marketplace distribution. It is not currently distributed through a public Codex marketplace, so public Codex installation uses the community installer above.
+
+### Claude Code managed plugin
+
+Add this repository as a Claude Code marketplace, then install the managed plugin bundle:
+
+```bash
+claude plugin marketplace add chenghsj/mutual-understanding
+claude plugin install mutual-understanding@chenghsj
+```
+
+The plugin installs both skills together under the `mutual-understanding` namespace.
+
+## Usage
+
+Both skills allow automatic invocation when the request matches their descriptions. Explicit invocation depends on how they were installed:
+
+| Installation | Understand Me | Help Me Understand |
+| --- | --- | --- |
+| Codex standalone skill | `$understand-me` | `$help-me-understand` |
+| Codex plugin installation* | `$mutual-understanding:understand-me` | `$mutual-understanding:help-me-understand` |
+| Claude Code standalone skill | `/understand-me` | `/help-me-understand` |
+| Claude Code native plugin | `/mutual-understanding:understand-me` | `/mutual-understanding:help-me-understand` |
+| Antigravity | Mention `understand-me` | Mention `help-me-understand` |
+
+\*The Codex plugin namespace applies when the repository is installed as a plugin through a configured marketplace. No public Codex marketplace distribution is currently provided.
+
 ## Plugin structure
 
 ```text
 .
+├── .claude-plugin/
+│   ├── marketplace.json
+│   └── plugin.json
 ├── .codex-plugin/
 │   └── plugin.json
 ├── skills/
@@ -48,39 +92,19 @@ Example:
 │       ├── SKILL.md
 │       └── agents/
 │           └── openai.yaml
+├── LICENSE
 └── README.md
 ```
 
-## Usage
+## Maintainer development
 
-Invoke either skill explicitly:
-
-```text
-Use $mutual-understanding:understand-me to restate my problem and verify that your understanding matches mine.
-```
-
-```text
-Use $mutual-understanding:help-me-understand to explain the previous agent response in plain language with a concrete example.
-```
-
-Both skills also allow implicit invocation when the user's request matches their individual descriptions.
-
-## Local installation
-
-Clone the repository once, then link both skills into your Codex skills directory:
+Test the Claude Code plugin directly from the checkout:
 
 ```bash
-git clone https://github.com/chenghsj/mutual-understanding.git \
-  ~/mutual-understanding
-
-mkdir -p ~/.codex/skills
-ln -s ~/mutual-understanding/skills/understand-me \
-  ~/.codex/skills/understand-me
-ln -s ~/mutual-understanding/skills/help-me-understand \
-  ~/.codex/skills/help-me-understand
+claude --plugin-dir .
 ```
 
-Start a new Codex task after installation so both skills are discovered. For plugin distribution, add this repository to a Codex marketplace; the repository intentionally contains the plugin package but not a marketplace catalog.
+For standalone-skill development, link each directory under `skills/` into `~/.agents/skills/` for Codex-compatible harnesses or `~/.claude/skills/` for Claude Code. Keep these development links separate from managed plugin installations.
 
 ## Design principle
 

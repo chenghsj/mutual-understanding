@@ -1,0 +1,25 @@
+{
+  "name": "chenghsj",
+  "owner": {
+    "name": "Shawn Cheng",
+    "url": "https://github.com/chenghsj"
+  },
+  "description": "Mutual Understanding as an installable Claude Code plugin.",
+  "metadata": {
+    "description": "Mutual Understanding as an installable Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "mutual-understanding",
+      "source": "./",
+      "description": "Two focused skills for aligning intent and explaining agent responses.",
+      "category": "productivity",
+      "keywords": [
+        "communication",
+        "clarity",
+        "alignment",
+        "explanation"
+      ]
+    }
+  ]
+}

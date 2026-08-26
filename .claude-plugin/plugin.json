@@ -1,0 +1,17 @@
+{
+  "name": "mutual-understanding",
+  "version": "0.1.0",
+  "description": "Two-way clarity between users and agents before and after responses.",
+  "author": {
+    "name": "chenghsj",
+    "url": "https://github.com/chenghsj"
+  },
+  "repository": "https://github.com/chenghsj/mutual-understanding",
+  "license": "MIT",
+  "keywords": [
+    "communication",
+    "clarity",
+    "alignment",
+    "explanation"
+  ]
+}

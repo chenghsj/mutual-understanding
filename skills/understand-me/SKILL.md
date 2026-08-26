@@ -1,6 +1,6 @@
 ---
 name: understand-me
-description: Restate and align the agent's understanding of a user's reported problem, expected behavior, scope, and requested outcome before consequential action. Use when a user asks the agent to confirm its understanding, corrects a prior interpretation, or when ambiguity cannot be resolved through safe in-scope read-only checks and different plausible interpretations would materially change the problem, requested outcome, target, acceptance criteria, authority, cost, or risk.
+description: Restates and aligns the agent's understanding before consequential action. Use when the user asks for confirmation, corrects an interpretation, or unresolved ambiguity would materially change intent, scope, authority, cost, or risk.
 ---
 
 # Understand Me

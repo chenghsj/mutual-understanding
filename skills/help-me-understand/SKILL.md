@@ -1,6 +1,6 @@
 ---
 name: help-me-understand
-description: Explain a previous agent response in plain language with a concrete example when the user says they do not understand, asks what it means, asks for an example, requests plain language, or says the response is too abstract. Do not use for ordinary summarization or rewriting when the response is already understood.
+description: Explains a previous agent response in plain language with a concrete example. Use when the user says they do not understand, asks what something means, or requests an example; not for ordinary summarization or rewriting.
 ---
 
 # Help Me Understand
@@ -36,6 +36,6 @@ For a response such as “the cache may serve stale data until invalidation,” 
 >
 > Example: A product price changes from $100 to $120, but the page still shows $100 until the cache is cleared or expires. The old $100 result is the “stale data,” and clearing or expiring it is “invalidation.”
 >
-> Practical implication: If the price must update immediately, the system needs to invalidate the relevant cache when the price changes instead of only waiting for it to expire.
+> Practical implication: Until the cache refreshes, users may continue seeing the old $100 price.
 
 Adapt the structure naturally; do not force headings or this exact wording when a short sentence and one example are sufficient.

@@ -1,4 +1,3 @@
 interface:
   display_name: "Help Me Understand"
   short_description: "Explain unclear agent replies with concrete examples"
-  default_prompt: "Use $mutual-understanding:help-me-understand to explain the previous agent response in plain language with a concrete example."
