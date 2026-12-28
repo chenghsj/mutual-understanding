@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mutual-understanding",
+  "version": "0.1.1",
+  "description": "Two-way clarity between users and agents before and after responses.",
+  "author": {
+    "name": "chenghsj",
+    "url": "https://github.com/chenghsj"
+  },
+  "homepage": "https://github.com/chenghsj/mutual-understanding",
+  "repository": "https://github.com/chenghsj/mutual-understanding",
+  "license": "MIT",
+  "keywords": [
+    "communication",
+    "clarity",
+    "alignment",
+    "explanation"
+  ]
+}

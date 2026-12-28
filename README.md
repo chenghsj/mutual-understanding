@@ -1,6 +1,6 @@
 # Mutual Understanding
 
-A cross-platform Agent Skills package for two-way understanding between users and agents, with native plugin manifests for Codex and Claude Code.
+A cross-platform Agent Skills package for two-way understanding between users and agents. It installs as standalone skills in any Agent Skills agent, and as a plugin or package in Claude Code, Codex, Antigravity, and Pi.
 
 It keeps two communication problems separate:
 
@@ -35,30 +35,54 @@ Example:
 
 ## Installation
 
-Choose one installation route for each agent. Installing the Claude Code plugin and also targeting Claude Code with the universal installer will load both skills twice.
+Choose one route for each agent. Using a plugin or package route and also targeting the same agent with the universal installer loads both skills twice.
 
-### Community universal installer
+### Any agent: universal installer
 
-Use the Agent Skills installer for Codex, Antigravity, Claude Code, and other compatible agents:
+The Agent Skills installer covers Codex, Claude Code, Antigravity, Pi, and other compatible agents:
 
 ```bash
 npx skills@latest add chenghsj/mutual-understanding
 ```
 
-Select `understand-me`, `help-me-understand`, and the agents where they should be installed. These are editable standalone skills that can be updated later with `npx skills@latest update`.
+Select `understand-me`, `help-me-understand`, and the agents where they should be installed. To skip the prompts, name the scope and the agents:
 
-This repository also includes a native Codex plugin manifest for future marketplace distribution. It is not currently distributed through a public Codex marketplace, so public Codex installation uses the community installer above.
+```bash
+npx skills@latest add chenghsj/mutual-understanding -g -a codex -a claude-code -a antigravity -a pi -y
+```
 
-### Claude Code managed plugin
+`-g` installs for the user instead of the current project. These are editable standalone skills that can be updated later with `npx skills@latest update`.
 
-Add this repository as a Claude Code marketplace, then install the managed plugin bundle:
+### Claude Code plugin
 
 ```bash
 claude plugin marketplace add chenghsj/mutual-understanding
 claude plugin install mutual-understanding@chenghsj
 ```
 
-The plugin installs both skills together under the `mutual-understanding` namespace.
+### Codex plugin
+
+```bash
+codex plugin marketplace add chenghsj/mutual-understanding
+codex plugin add mutual-understanding@chenghsj
+```
+
+Codex shows the agent skill names without descriptions, so also add the line from [Applying Understand Me without naming it](#applying-understand-me-without-naming-it) to `AGENTS.md`.
+
+### Antigravity plugin
+
+```bash
+git clone https://github.com/chenghsj/mutual-understanding
+agy plugin install ./mutual-understanding
+```
+
+### Pi package
+
+```bash
+pi install git:github.com/chenghsj/mutual-understanding
+```
+
+The Claude Code and Codex plugins install both skills under the `mutual-understanding` namespace.
 
 ## Usage
 
@@ -67,14 +91,25 @@ Both skills allow automatic invocation when the request matches their descriptio
 | Installation | Understand Me | Help Me Understand |
 | --- | --- | --- |
 | Codex standalone skill | `$understand-me` | `$help-me-understand` |
-| Codex plugin installation* | `$mutual-understanding:understand-me` | `$mutual-understanding:help-me-understand` |
+| Codex plugin | `$mutual-understanding:understand-me` | `$mutual-understanding:help-me-understand` |
 | Claude Code standalone skill | `/understand-me` | `/help-me-understand` |
-| Claude Code native plugin | `/mutual-understanding:understand-me` | `/mutual-understanding:help-me-understand` |
+| Claude Code plugin | `/mutual-understanding:understand-me` | `/mutual-understanding:help-me-understand` |
 | Antigravity | Mention `understand-me` | Mention `help-me-understand` |
+| Pi | `/skill:understand-me` | `/skill:help-me-understand` |
 
-\*The Codex plugin namespace applies when the repository is installed as a plugin through a configured marketplace. No public Codex marketplace distribution is currently provided.
+### Applying Understand Me without naming it
+
+Understand Me is for requests that do not announce themselves, so the agent has to pick it from its skill list. Where that list carries descriptions, as in Claude Code, the description is enough. Codex CLI lists skills by name only (checked on 0.180.0 with `codex debug prompt-input`), so there the description cannot trigger it.
+
+Where the description is not enough, add one line to the instructions the agent always loads (`AGENTS.md`, `CLAUDE.md`, or the equivalent):
+
+```markdown
+When a request uses a vague action verb ("handle", "deal with", "take a look", "clean up") or asks for a cleanup or deletion without a stated scope, use the understand-me skill before changing anything.
+```
 
 ## Plugin structure
+
+The root `plugin.json` is the Agent Plugins manifest: Antigravity loads it natively, and Codex documents it as its portable format. `.claude-plugin/` holds Claude Code's manifest and the marketplace file, which Codex also reads to list the plugin. `.codex-plugin/` holds Codex's interface settings.
 
 ```text
 .
@@ -93,18 +128,23 @@ Both skills allow automatic invocation when the request matches their descriptio
 │       └── agents/
 │           └── openai.yaml
 ├── LICENSE
+├── plugin.json
 └── README.md
 ```
 
 ## Maintainer development
 
-Test the Claude Code plugin directly from the checkout:
+Test the Claude Code plugin directly from the checkout, and check the manifests after changing them:
 
 ```bash
 claude --plugin-dir .
+claude plugin validate .
+agy plugin validate .
 ```
 
 For standalone-skill development, link each directory under `skills/` into `~/.agents/skills/` for Codex-compatible harnesses or `~/.claude/skills/` for Claude Code. Keep these development links separate from managed plugin installations.
+
+Raise `version` in `plugin.json`, `.claude-plugin/plugin.json`, and `.codex-plugin/plugin.json` together with every skill change. Claude Code keeps an installed plugin on its cached copy until that string changes.
 
 ## Design principle
 

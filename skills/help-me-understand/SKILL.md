@@ -1,6 +1,6 @@
 ---
 name: help-me-understand
-description: Explains a previous agent response in plain language with a concrete example. Use when the user says they do not understand, asks what something means, or requests an example; not for ordinary summarization or rewriting.
+description: Explains a previous agent response in plain language with a concrete example. Use when the user says they do not understand something the agent said, asks what part of it means, or asks for an example of it; not for ordinary summarization or rewriting.
 ---
 
 # Help Me Understand
@@ -26,7 +26,7 @@ Do not add recommendations, decisions, or next steps unless the user requests th
 - Explain the original response's claims without silently correcting or endorsing them. Do not treat explanation as proof that those claims are accurate.
 - Preserve qualifications, uncertainty, tradeoffs, and authorization boundaries from the original response.
 - When an analogy would distort an important technical distinction, use a concrete technical scenario instead.
-- If the original response appears incorrect, unsupported, ambiguous, or internally inconsistent, separate that concern from the explanation. Explain the plausible meaning without pretending the claim has been verified.
+- If the original response appears incorrect, unsupported, ambiguous, or internally inconsistent, say so in a separate note after the explanation, with the correction when you are sure of it. Explain the plausible meaning without pretending the claim has been verified.
 
 ## Example Shape
 

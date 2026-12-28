@@ -1,6 +1,6 @@
 ---
 name: understand-me
-description: Restates and aligns the agent's understanding before consequential action. Use when the user asks for confirmation, corrects an interpretation, or unresolved ambiguity would materially change intent, scope, authority, cost, or risk.
+description: Checks intent before acting on a vague request ("handle this", "take a look", "deal with it", "clean up"). Use when the wording leaves open whether to diagnose or change something, when a cleanup or deletion has no stated scope, or when the user asks to have their request restated before work starts.
 ---
 
 # Understand Me
@@ -38,7 +38,7 @@ Use a compact statement in the user's language:
 
 > My understanding is: [observed problem]; you expected [expected behavior]; and you currently want me to [requested outcome]. Is that correct?
 
-Adapt the wording rather than forcing this template. Include only details that distinguish meaningful interpretations. If one missing fact is the source of ambiguity, ask that focused question instead of asking a vague "Is this correct?"
+Adapt the wording rather than forcing this template. Include only details that distinguish meaningful interpretations. If one missing fact is the source of ambiguity, ask about that fact instead of the whole restatement.
 
 When the observed problem is clear but the requested action is not, preserve that distinction:
 
@@ -50,18 +50,20 @@ When assumptions are necessary, label them explicitly:
 
 After asking for required alignment, stop before editing or taking the consequential action. Do not use further investigation to silently decide the user's intent. Acknowledge corrections, update the problem model, and confirm again only if a material ambiguity remains. Do not repeatedly ask about points the user has already confirmed.
 
+When no one can answer (a headless run, a subagent, a scheduled job), take the most conservative reading instead of waiting: investigate and report, leave files and external systems unchanged, and state which reading you chose and what you would have done under the other.
+
 ## Keep Problem and Cause Separate
 
-Confirm the user's experience before proposing why it happens. For example:
+Restate what the user reported apart from why it happens. A cause is yours, never the user's: a guess stays out of the restatement, and a cause your read-only checks have established is reported as your finding. For example:
 
 - Good: "My understanding is that saving appears successful, but the setting resets after reopening the page; you want me to identify the cause without making changes yet."
+- Good, once checks have found the cause: "The setting resets after reopening, as you described. I found the reason: it is written to one store and read from another. Would you like me to fix it, or only explain it?"
 - Avoid: "My understanding is that debouncing prevented the setting from being written." This claims a cause that has not been established.
 
 ## Preserve Momentum
 
 - Keep the alignment message shorter than the user's description whenever practical.
 - Ask at most the smallest set of questions needed to choose the next direction.
-- Resolve discoverable context independently before asking the user.
 - Preserve the user's terminology unless it is itself ambiguous.
 - Do not demand reproduction steps, logs, or acceptance criteria merely because they could be useful later.
 - Once aligned, continue with the original task without making the user repeat it.
